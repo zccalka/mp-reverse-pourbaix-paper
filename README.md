@@ -19,9 +19,6 @@ contain the web application.
 | `oc22_paper_scripts/` | Derives adsorption energies from OC22 total energies (see its own README) |
 | `requirements.txt` | Python dependencies for the three top-level scripts |
 
-The three top-level scripts were first posted as emmet pull request 1475, which was not merged. This
-repository is now their home.
-
 ## Running the pre-computation
 
 ```bash
