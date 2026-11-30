@@ -1,0 +1,10 @@
+# Pre-computation (downloader.py, pourbaix_cache.py, schema.py), run with Python 3.11.3.
+pymatgen==2026.3.23
+mp-api==0.46.1
+emmet-core==0.86.4
+# Versions not recorded for the published run:
+numpy
+pyarrow
+pandas
+pydantic
+monty
