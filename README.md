@@ -6,8 +6,8 @@ Explorer on the Materials Project
 They accompany the paper "The Reverse Pourbaix Explorer: a condition-first screening tool of aqueous
 stability on the Materials Project" (Digital Discovery, manuscript in revision; preprint on ChemRxiv,
 [doi:10.26434/chemrxiv.15011970/v1](https://doi.org/10.26434/chemrxiv.15011970/v1)). The repository
-also contains the scripts that derive adsorption energies from Open Catalyst 2022 (OC22). It does not
-contain the web application.
+also contains the scripts that derive adsorption energies from Open Catalyst 2022 (OC22), and a
+minimal script that reproduces the interactive heatmap. It does not contain the full web application.
 
 ## Files
 
@@ -16,8 +16,9 @@ contain the web application.
 | `schema.py` | The (pH, V) grid and the Parquet schema |
 | `pourbaix_cache.py` | SQLite entry cache, a `PourbaixDiagram` subclass, vectorised decomposition-energy scan over the grid |
 | `downloader.py` | Queries the MP API, computes G_pbx for every material at every grid point, writes the Parquet files the web app reads |
+| `app.py` | Minimal Dash app that shows the interactive reverse Pourbaix heatmap from `reverse_pourbaix_heatmap.parquet` |
 | `oc22_paper_scripts/` | Derives adsorption energies from OC22 total energies (see its own README) |
-| `requirements.txt` | Python dependencies for the three top-level scripts |
+| `requirements.txt` | Python dependencies for `schema.py`, `pourbaix_cache.py` and `downloader.py` (not `app.py`) |
 
 ## Running the pre-computation
 
@@ -95,6 +96,23 @@ with these columns added from the Materials Project summary endpoint:
 `cutoff` (eV/atom) and `count`. Here `count` is the number of materials with `decomposition_energy`
 ≤ `cutoff` at that (pH, V). The cutoffs are 0.1, 0.2, 0.3, 0.4 and 0.5 eV/atom, the same options the
 live application offers; its default is 0.2 eV/atom.
+
+## Viewing the heatmap
+
+`app.py` reproduces the reverse Pourbaix heatmap from `reverse_pourbaix_heatmap.parquet` (from the
+Zenodo record, see [Data](#data)) using the `ReversePourbaixDiagramComponent` of
+[Crystal Toolkit](https://github.com/materialsproject/crystaltoolkit) and Dash. It does not need an
+API key or the pre-computation above.
+
+```bash
+# install Crystal Toolkit and its requirements, see github.com/materialsproject/crystaltoolkit
+python app.py path/to/reverse_pourbaix_heatmap.parquet
+```
+
+Then open http://127.0.0.1:8050. Without an argument, the script looks for
+`reverse_pourbaix_heatmap.parquet` in the working directory. Its requirements are those of Crystal
+Toolkit and are not in `requirements.txt`; use a Crystal Toolkit version that includes
+`ReversePourbaixDiagramComponent`.
 
 ## OC22 adsorption energies
 
